@@ -29,8 +29,10 @@ ready-to-paste brief in [`docs/prompts/`](docs/prompts/).
 4. **Answer-quality eval**: a small set of question / required-facts pairs scored against
    real model answers, reported per model (mistral vs qwen).
    ([prompt](docs/prompts/04-answer-eval.md))
-5. **Embedding benchmark**: once `nomic-embed-text` is pulled, record hybrid vs BM25 hit
-   rates on both test sets in the README, and add a `--embed-batch` option.
+5. **Embedding batching and weighted fusion**: hybrid vs BM25 is now measured (README,
+   2026-12-11): hybrid wins on this repo (hit@1 0.33 to 0.56) but loses a little on the
+   sample corpus (0.89 to 0.82). Try weighted fusion so it wins on both, and add an
+   `--embed-batch` option.
    ([prompt](docs/prompts/05-embedding-benchmark.md))
 6. **Symbol-aware chunks for Python and JS/TS**: cut at function and class ends using
    `ast` for Python and a brace matcher for JS/TS, and store the symbol name so answers

@@ -53,14 +53,14 @@ To install it as a command instead of using `bin/lra`: `pip install .` gives you
 
 ## Commands
 
-| command | what it does |
-|---|---|
-| `lra index [PATH]` | build or update the index (`--reset`, `--embed-model M`, `--lexical-only`) |
-| `lra ask -C PATH "question"` | answer one question (`-m MODEL`, `-k 5`, `--no-llm`, `--json`, `--no-update`) |
-| `lra chat -C PATH` | interactive questions; remembers the last two exchanges |
-| `lra search -C PATH "query"` | ranked passages with scores, no model |
-| `lra eval -C PATH cases.jsonl` | retrieval hit@1/3/k and MRR (`--min-hit 0.9` to gate CI) |
-| `lra serve -C PATH` | tiny local web page on <http://127.0.0.1:8765> |
+| command                        | what it does                                                                  |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| `lra index [PATH]`             | build or update the index (`--reset`, `--embed-model M`, `--lexical-only`)    |
+| `lra ask -C PATH "question"`   | answer one question (`-m MODEL`, `-k 5`, `--no-llm`, `--json`, `--no-update`) |
+| `lra chat -C PATH`             | interactive questions; remembers the last two exchanges                       |
+| `lra search -C PATH "query"`   | ranked passages with scores, no model                                         |
+| `lra eval -C PATH cases.jsonl` | retrieval hit@1/3/k and MRR (`--min-hit 0.9` to gate CI)                      |
+| `lra serve -C PATH`            | tiny local web page on <http://127.0.0.1:8765>                                |
 
 The index lives in `PATH/.lra/index.sqlite` (that folder git-ignores itself).
 Use `--index FILE` to keep it somewhere else. Add a `.lraignore` (same syntax as
@@ -96,12 +96,20 @@ I could not find that in the indexed files.
 
 ## Retrieval quality
 
-`make eval` runs both bundled test sets with BM25 only (no embeddings):
+`make eval` runs both bundled test sets with BM25 only (no embeddings). The hybrid rows
+add `nomic-embed-text` embeddings fused by reciprocal rank (measured 2026-12-11):
 
-| test set | questions | hit@1 | hit@3 | hit@5 | MRR |
-|---|---|---|---|---|---|
-| greenhouse sample corpus (`examples/eval/greenhouse.jsonl`) | 28 | 0.89 | 1.00 | 1.00 | 0.95 |
-| this repository (`examples/eval/self.jsonl`) | 18 | 0.33 | 0.72 | 0.89 | 0.55 |
+| test set                                                    | retrieval | questions | hit@1 | hit@3 | hit@5 | MRR  |
+| ----------------------------------------------------------- | --------- | --------- | ----- | ----- | ----- | ---- |
+| greenhouse sample corpus (`examples/eval/greenhouse.jsonl`) | BM25      | 28        | 0.89  | 1.00  | 1.00  | 0.95 |
+| greenhouse sample corpus                                    | hybrid    | 28        | 0.82  | 1.00  | 1.00  | 0.90 |
+| this repository (`examples/eval/self.jsonl`)                | BM25      | 18        | 0.33  | 0.72  | 0.89  | 0.55 |
+| this repository                                             | hybrid    | 18        | 0.56  | 0.94  | 1.00  | 0.72 |
+
+Embeddings help most where the wording of the question and the code differ (this
+repository: every expected file is now in the top 5). On the small sample corpus they
+cost a little at rank 1, mostly by pulling the PDF manual up. Hybrid queries take about
+0.2 s on this repository, including the Ollama call that embeds the question.
 
 A hit means the expected file (and line, or PDF page, when given) is in the
 top k passages. The answer step sees the top 5, so hit@5 is what matters most for
@@ -124,16 +132,16 @@ question --tokenize--> BM25 rank ----\
 top k --> numbered sources prompt --> Ollama chat --> [n] citations checked --> path:line references
 ```
 
-| module | job |
-|---|---|
-| [`loader.py`](src/local_repo_assistant/loader.py) | walk the folder, apply ignore rules, read text, run `pdftotext` per page |
-| [`chunker.py`](src/local_repo_assistant/chunker.py) | line-ranged chunks that prefer headings, `def`/`class`/`function`, blank lines |
-| [`search.py`](src/local_repo_assistant/search.py) | code-aware tokenizer (camelCase, snake_case), BM25, cosine, rank fusion |
-| [`index.py`](src/local_repo_assistant/index.py) | SQLite store, incremental update, search |
-| [`answer.py`](src/local_repo_assistant/answer.py) | prompt, citation checks, retry on citation-only replies, no-model fallback |
-| [`evaluate.py`](src/local_repo_assistant/evaluate.py) | JSONL test sets, hit@k, MRR |
-| [`ollama.py`](src/local_repo_assistant/ollama.py) | tiny Ollama HTTP client (chat, embed, tags) |
-| [`cli.py`](src/local_repo_assistant/cli.py), [`web.py`](src/local_repo_assistant/web.py) | the `lra` command and the one-page web UI |
+| module                                                                                   | job                                                                            |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [`loader.py`](src/local_repo_assistant/loader.py)                                        | walk the folder, apply ignore rules, read text, run `pdftotext` per page       |
+| [`chunker.py`](src/local_repo_assistant/chunker.py)                                      | line-ranged chunks that prefer headings, `def`/`class`/`function`, blank lines |
+| [`search.py`](src/local_repo_assistant/search.py)                                        | code-aware tokenizer (camelCase, snake_case), BM25, cosine, rank fusion        |
+| [`index.py`](src/local_repo_assistant/index.py)                                          | SQLite store, incremental update, search                                       |
+| [`answer.py`](src/local_repo_assistant/answer.py)                                        | prompt, citation checks, retry on citation-only replies, no-model fallback     |
+| [`evaluate.py`](src/local_repo_assistant/evaluate.py)                                    | JSONL test sets, hit@k, MRR                                                    |
+| [`ollama.py`](src/local_repo_assistant/ollama.py)                                        | tiny Ollama HTTP client (chat, embed, tags)                                    |
+| [`cli.py`](src/local_repo_assistant/cli.py), [`web.py`](src/local_repo_assistant/web.py) | the `lra` command and the one-page web UI                                      |
 
 Design choices worth knowing:
 
@@ -142,7 +150,8 @@ Design choices worth knowing:
   model and no GPU, and it is instant.
 - **Embeddings are opt-in.** `lra index PATH --embed-model nomic-embed-text` stores a
   vector per chunk and fuses both rankings. You need to `ollama pull nomic-embed-text`
-  first (about 270 MB). Chat models like `mistral` can't be used: Ollama refuses
+  first (about 270 MB). On this repository it lifts hit@1 from 0.33 to 0.56 (see
+  Retrieval quality). Chat models like `mistral` can't be used: Ollama refuses
   embeddings for them.
 - **Whole-index rebuilds are automatic** when the chunker or the embedding model changes
   (a schema version is stored in the index).

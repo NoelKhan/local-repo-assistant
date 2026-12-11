@@ -8,11 +8,13 @@
 
 ## Goal
 
-Hybrid retrieval is implemented but not measured with a real embedding model.
-Ask the user before running `ollama pull nomic-embed-text` (about 270 MB). Then:
+Hybrid retrieval was measured with `nomic-embed-text` on 2026-12-11 (README, "Retrieval
+quality"): hit@1 0.89 to 0.82 on the sample corpus, 0.33 to 0.56 on this repository.
+The model is already pulled. Then:
+
 1. Add `--embed-batch N` (default 32) so large files are embedded in batches, with a
    progress line every 100 chunks.
-2. Measure BM25 vs hybrid on both test sets and add the rows to the README table.
+2. Re-measure BM25 vs hybrid on both test sets and update the README rows.
 3. If hybrid loses on a set, try fusing with weights (e.g. lexical counted twice) and
    keep whichever wins on both sets; document the choice.
 
