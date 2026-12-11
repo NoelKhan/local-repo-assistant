@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 473 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+56 780 Td
+(greenhouse-controller hardware manual) Tj T*
+(Synthetic sample document for local-repo-assistant.) Tj T*
+() Tj T*
+(Wiring) Tj T*
+(The temperature and humidity probe \(DHT22\) connects to GPIO 4.) Tj T*
+(The roof vent relay connects to GPIO 17.) Tj T*
+(The misting pump relay connects to GPIO 27.) Tj T*
+(The circulation fan relay connects to GPIO 22.) Tj T*
+(Power the relay board from a 12 V 2 A supply; never from the Pi's 5 V pin.) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 350 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+56 780 Td
+(Maintenance schedule) Tj T*
+(Clean the misting nozzles every 30 days with a vinegar soak.) Tj T*
+(Check the vent actuator hinge and grease it every 90 days.) Tj T*
+(Recalibrate the humidity probe against a reference hygrometer every 6 months.) Tj T*
+(Replace the soil moisture probes once a year; they corrode.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 245 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+56 780 Td
+(Troubleshooting) Tj T*
+(If the vent relay clicks but the vent does not move, check the 12 V fuse \(F2\).) Tj T*
+(If every sensor reads stale at once, the DHT22 pull-up resistor \(10 kOhm\) is likely loose.) Tj T*
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000721 00000 n 
+0000000847 00000 n 
+0000001248 00000 n 
+0000001374 00000 n 
+0000001670 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+1796
+%%EOF

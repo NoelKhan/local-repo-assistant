@@ -1,0 +1,20 @@
+// Retrieval test set for this repository itself (run from the project root: bin/lra eval -C . examples/eval/self.jsonl).
+// Targets are whole files so the set survives refactors; the tests folder counts as a wrong answer.
+{"q": "How are PDF files turned into text?", "expect": ["src/local_repo_assistant/loader.py"]}
+{"q": "Which folders are skipped when walking a repository?", "expect": ["src/local_repo_assistant/loader.py"]}
+{"q": "How is .gitignore handled?", "expect": ["src/local_repo_assistant/loader.py"]}
+{"q": "Where is the BM25 scoring implemented?", "expect": ["src/local_repo_assistant/search.py"]}
+{"q": "How are camelCase identifiers split into words?", "expect": ["src/local_repo_assistant/search.py"]}
+{"q": "How are lexical and embedding rankings combined?", "expect": ["src/local_repo_assistant/search.py", "src/local_repo_assistant/index.py"]}
+{"q": "How does incremental re-indexing decide a file changed?", "expect": ["src/local_repo_assistant/index.py"]}
+{"q": "Where is the SQLite schema for chunks defined?", "expect": ["src/local_repo_assistant/index.py"]}
+{"q": "How are chunk boundaries chosen?", "expect": ["src/local_repo_assistant/chunker.py"]}
+{"q": "How is a citation like path:start-end formatted?", "expect": ["src/local_repo_assistant/chunker.py"]}
+{"q": "What does the system prompt tell the model?", "expect": ["src/local_repo_assistant/answer.py"]}
+{"q": "What happens when a model replies with only citation numbers?", "expect": ["src/local_repo_assistant/answer.py"]}
+{"q": "Which Ollama model is the default and how do I pick qwen?", "expect": ["src/local_repo_assistant/answer.py", "README.md"]}
+{"q": "How does the client call the Ollama embeddings endpoint?", "expect": ["src/local_repo_assistant/ollama.py"]}
+{"q": "How is hit rate and MRR computed?", "expect": ["src/local_repo_assistant/evaluate.py"]}
+{"q": "Which port does the web page use?", "expect": ["src/local_repo_assistant/cli.py", "src/local_repo_assistant/web.py", "README.md"]}
+{"q": "What does the chat command remember between questions?", "expect": ["src/local_repo_assistant/cli.py"]}
+{"q": "How is the sample PDF generated without any library?", "expect": ["scripts/make_sample_pdf.py"]}

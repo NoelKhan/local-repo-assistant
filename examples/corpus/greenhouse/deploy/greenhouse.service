@@ -1,0 +1,13 @@
+[Unit]
+Description=greenhouse-controller
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/greenhouse/env
+ExecStart=/opt/greenhouse/.venv/bin/python -m greenhouse
+User=greenhouse
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

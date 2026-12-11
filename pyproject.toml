@@ -1,0 +1,14 @@
+[project]
+name = "local-repo-assistant"
+version = "0.1.0"
+description = "Offline Q&A over any local folder or code repo: BM25 (+ optional Ollama embeddings), file:line citations, answers from a local model."
+requires-python = ">=3.9"
+dependencies = []
+license = { text = "MIT" }
+
+[project.scripts]
+lra = "local_repo_assistant.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]

@@ -1,0 +1,29 @@
+// Retrieval test set for examples/corpus/greenhouse. "path" = any chunk of the file, "path:N" = the chunk holding line N, "path:pN" = PDF page N.
+{"q": "Which port does the API listen on by default?", "expect": ["src/greenhouse/config.py:9", "README.md:26", "src/greenhouse/config.py:22"]}
+{"q": "How many times is a sensor read retried before it is marked stale?", "expect": ["src/greenhouse/sensors.py:7", "docs/architecture.md"]}
+{"q": "At what temperature does the roof vent open?", "expect": ["src/greenhouse/rules.py:7"]}
+{"q": "Why doesn't the vent flap open and shut around the threshold?", "expect": ["src/greenhouse/rules.py:8", "docs/architecture.md"]}
+{"q": "When does the misting pump turn on?", "expect": ["src/greenhouse/rules.py:35", "src/greenhouse/rules.py:9"]}
+{"q": "How is the actuator command rate limited?", "expect": ["src/greenhouse/actuators.py"]}
+{"q": "Which header carries the token for manual overrides?", "expect": ["src/greenhouse/api.py:10"]}
+{"q": "What is the longest a manual override can last?", "expect": ["src/greenhouse/api.py:6", "src/greenhouse/api.py:24"]}
+{"q": "How often does the dashboard refresh?", "expect": ["web/dashboard.ts", "docs/architecture.md:30"]}
+{"q": "How do I restart the controller and follow its logs?", "expect": ["docs/operations.md"]}
+{"q": "How long does systemd wait before restarting after a crash?", "expect": ["deploy/greenhouse.service:10", "docs/operations.md"]}
+{"q": "How long are sensor readings kept?", "expect": ["docs/architecture.md:28", "src/greenhouse/config.py:14"]}
+{"q": "How do I rotate the API token?", "expect": ["docs/operations.md:28"]}
+{"q": "What should I do when the humidity sensor drifts?", "expect": ["docs/operations.md", "src/greenhouse/sensors.py:10"]}
+{"q": "Why did we choose SQLite instead of Postgres?", "expect": ["docs/decisions/0002-sqlite-over-postgres.md"]}
+{"q": "What triggers the DiskAlmostFull alert?", "expect": ["docs/operations.md:18"]}
+{"q": "Where are database backups copied and how many are kept?", "expect": ["docs/operations.md:36"]}
+{"q": "Which GPIO pin is the vent relay wired to?", "expect": ["manual/hardware-manual.pdf:p1"]}
+{"q": "What power supply does the relay board need?", "expect": ["manual/hardware-manual.pdf:p1"]}
+{"q": "How often should the misting nozzles be cleaned?", "expect": ["manual/hardware-manual.pdf:p2"]}
+{"q": "The vent relay clicks but nothing moves, what should I check?", "expect": ["manual/hardware-manual.pdf:p3"]}
+{"q": "What happens to the vent when the temperature sensor is stale?", "expect": ["src/greenhouse/rules.py", "docs/architecture.md"]}
+{"q": "When does the fan run?", "expect": ["src/greenhouse/rules.py:33", "src/greenhouse/rules.py:11"]}
+{"q": "How do I run it without touching real relays?", "expect": ["README.md", "src/greenhouse/actuators.py", "src/greenhouse/config.py"]}
+{"q": "Is there a message broker between the components?", "expect": ["docs/architecture.md:4"]}
+{"q": "What soil moisture level starts watering?", "expect": ["src/greenhouse/rules.py:12", "src/greenhouse/rules.py:37"]}
+{"q": "Is the token compared in constant time?", "expect": ["src/greenhouse/api.py:11"]}
+{"q": "Which environment variable sets the database location?", "expect": ["README.md", "src/greenhouse/config.py"]}
